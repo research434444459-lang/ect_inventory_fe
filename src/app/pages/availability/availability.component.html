@@ -1,0 +1,12 @@
+<div class="container py-5">
+  <h2 class="mb-3">ผลการค้นหา ({{ dateISO || 'ไม่ระบุวันที่' }})</h2>
+  <p class="text-muted" *ngIf="keyword">คำค้น: "{{ keyword }}"</p>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let item of items">
+      <le-equipment-card [item]="item"></le-equipment-card>
+    </div>
+    <div class="col-12" *ngIf="!items.length">
+      <div class="alert alert-info">ไม่พบอุปกรณ์ที่พร้อมใช้งานตามเงื่อนไข</div>
+    </div>
+  </div>
+</div>

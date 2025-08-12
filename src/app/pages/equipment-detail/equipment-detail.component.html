@@ -1,0 +1,28 @@
+<div class="container py-5" *ngIf="item as e">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <img *ngIf="e.coverUrl" [src]="e.coverUrl" [alt]="e.name" class="img-fluid rounded" />
+    </div>
+    <div class="col-md-6">
+      <h2>{{ e.name }}</h2>
+      <p class="text-muted" *ngIf="e.details">{{ e.details }}</p>
+      <h5 class="mt-4">รายการเครื่อง</h5>
+      <ul class="list-group">
+        <li *ngFor="let u of e.units" class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div>หมายเลขเครื่อง: <strong>{{ u.machineNo }}</strong></div>
+            <div class="small text-muted">Serial: {{ u.serialNumber }}</div>
+            <div class="small" *ngIf="u.defects">รอยตำหนิ: {{ u.defects }}</div>
+            <div class="small" *ngIf="u.note">หมายเหตุ: {{ u.note }}</div>
+          </div>
+          <span class="badge" [ngClass]="{
+            'bg-success': u.status === 'พร้อมใช้งาน',
+            'bg-secondary': u.status === 'ใช้งานในภาควิชา',
+            'bg-danger': u.status === 'ไม่พร้อมใช้งาน'
+          }">{{ u.status }}</span>
+        </li>
+      </ul>
+      <a class="btn btn-primary mt-4" target="_blank" href="https://docs.google.com/forms/">กรอกแบบฟอร์มยืมอุปกรณ์</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="card h-100 equipment-card" *ngIf="item">
+  <img *ngIf="item.coverUrl" [src]="item.coverUrl" class="card-img-top" [alt]="item.name" />
+  <div class="card-body">
+    <h5 class="card-title">{{ item.name }}</h5>
+    <p class="card-text" *ngIf="item.details">{{ item.details }}</p>
+
+    <p class="card-text" *ngIf="showStock">
+      จำนวนคงเหลือ:
+      {{ availableCount(item) }} / {{ item?.units?.length || 0 }}
+    </p>
+
+    <a [routerLink]="['/equipment', item.id]" class="btn btn-outline-primary">ดูเพิ่มเติม</a>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/"><strong>📷 LabEquip</strong></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" target="_blank" href="https://docs.google.com/forms/">ยืมอุปกรณ์</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#equipment-section">ดูอุปกรณ์</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/availability">เช็คจำนวนอุปกรณ์</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5 mt-5">
+  <div class="card p-4 text-center">
+    <h1 class="mb-2">ระบบยืมคืนอุปกรณ์ภาควิชา</h1>
+    <p>เลือกวันที่และค้นหาอุปกรณ์ที่คุณต้องการยืม</p>
+    <form (ngSubmit)="search()" class="row g-3 justify-content-center">
+      <div class="col-md-4">
+        <label class="form-label">วันที่ต้องการยืม</label>
+        <input type="date" class="form-control" [(ngModel)]="dateISO" name="dateISO" required />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">ค้นหาอุปกรณ์</label>
+        <input type="text" class="form-control" [(ngModel)]="keyword" name="keyword" placeholder="เช่น กล้อง, ไมค์" />
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary px-4">ดูอุปกรณ์ที่พร้อมใช้งาน</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="equipment-section" class="mt-5">
+    <h3 class="mb-4">แนะนำอุปกรณ์ยอดนิยม</h3>
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let item of featured">
+        <le-equipment-card [item]="item"></le-equipment-card>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 text-center">
+    <a routerLink="/admin" class="btn btn-secondary">เข้าสู่ระบบผู้ดูแล</a>
+  </div>
+</div>

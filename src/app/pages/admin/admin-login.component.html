@@ -1,0 +1,17 @@
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+  <div class="card p-4" style="max-width: 420px; width: 100%;">
+    <h3 class="mb-3 text-center">เข้าสู่ระบบผู้ดูแล</h3>
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    <form (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label class="form-label">ชื่อผู้ใช้</label>
+        <input class="form-control" [(ngModel)]="username" name="username" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">รหัสผ่าน</label>
+        <input type="password" class="form-control" [(ngModel)]="password" name="password" required />
+      </div>
+      <button class="btn btn-primary w-100" type="submit">เข้าสู่ระบบ</button>
+    </form>
+  </div>
+</div>
